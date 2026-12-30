@@ -1,0 +1,43 @@
+1~5~-16777216~2~-2578~-32944
+Başlat_0453003~basla~~Başlat~~59~488~71~25~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Değişken_04532428~degisken~OGRENCI_SURE=15,AKADEMISYEN_SURE=30,GUNLUK_CEZA=5,kayitlar,uye_tipi="",teslim_gunu,sinir_gun,gecikme_gunu,ceza_tutari~~~95~434~180~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Giriş_0457139~giris~~"Üye tipinizi giriniz: "~uye_tipi~148~374~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Eğer_04581024~eger~uye_tipi == "ogrenci"~~~207~457~140~50~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_04582083~islem~sinir_gun=OGRENCI_SURE~~~259~298~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Eğer_04592783~eger~uye_tipi=="akademisyen"~~~194~708~140~50~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_04595980~islem~sinir_gun=AKADEMISYEN_SURE~~~261~600~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Çıkış_05005066~cikis~~"Hatalı üye tipi girdiniz. Lütfen tekrar deneyin."~~125~732~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_04582083~islem~~~teslim_gunu~259~298~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Eğer_05050636~eger~teslim_gunu>sinir_gun~~~302~732~140~50~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_05054878~islem~gecikme_gunu=teslim_gunu-sinir_gun~~~376~528~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_05080046~islem~gecikme_gunu=0~~~384~779~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_05082497~islem~ceza_tutari=0~~~420~780~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_05220791~islem~kayitlar=kayitlar+1~~~474~640~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Giriş_05245156~giris~~"Kaçıncı günde teslim ettiğinizi giriniz: "~teslim_gunu~307~363~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Çıkış_05375166~cikis~~"Gecikme: "  ~gecikme_gunu~526~137~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Çıkış_05391192~cikis~~"Toplam kayıt sayısı: "~kayitlar~530~735~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Durdur_05404444~durdur~~Durdur~~605~743~90~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+Çıkış_05422477~cikis~~"Ceza: "~ceza_tutari~595~331~300~35~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+İşlem_05442680~islem~ceza_tutari=gecikme_gunu*GUNLUK_CEZA~~~415~527~160~30~-5185306~-16777216~-12156236~Consolas~11~0~-16777216
+2
+Çizgi-051403~Başlat_0453003~Değişken_04532428~
+Çizgi-051409~Giriş_0457139~Eğer_04581024~
+Çizgi-051413~Eğer_04581024~İşlem_04582083~EVET
+Çizgi-051418~Eğer_04581024~Eğer_04592783~HAYIR
+Çizgi-051422~Eğer_04592783~İşlem_04595980~EVET
+Çizgi-051427~Eğer_04592783~Çıkış_05005066~HAYIR
+Çizgi-051431~Çıkış_05005066~Giriş_0457139~
+Çizgi-052115~Eğer_05050636~İşlem_05054878~EVET
+Çizgi-052122~Eğer_05050636~İşlem_05080046~HAYIR
+Çizgi-052126~İşlem_05080046~İşlem_05082497~
+Çizgi-052426~İşlem_05082497~İşlem_05220791~
+Çizgi-052619~İşlem_04582083~Giriş_05245156~
+Çizgi-052627~İşlem_04595980~Giriş_05245156~
+Çizgi-052645~Giriş_05245156~Eğer_05050636~
+Çizgi-053351~Değişken_04532428~Giriş_0457139~
+Çizgi-053942~İşlem_05220791~Çıkış_05375166~
+Çizgi-054049~Çıkış_05391192~Durdur_05404444~
+Çizgi-054236~Çıkış_05422477~Çıkış_05391192~
+Çizgi-054339~Çıkış_05375166~Çıkış_05422477~
+Çizgi-054505~İşlem_05442680~İşlem_05220791~
+Çizgi-054520~İşlem_05054878~İşlem_05442680~
